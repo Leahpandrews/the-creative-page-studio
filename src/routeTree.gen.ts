@@ -10,6 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StudioRouteImport } from './routes/_studio'
+import { Route as StudioAssetsRouteImport } from './routes/_studio/assets'
+import { Route as StudioBrandsRouteImport } from './routes/_studio/brands'
+import { Route as StudioDashboardRouteImport } from './routes/_studio/dashboard'
+import { Route as StudioIdeasRouteImport } from './routes/_studio/ideas'
+import { Route as StudioPipelineRouteImport } from './routes/_studio/pipeline'
+import { Route as StudioPlannedRouteImport } from './routes/_studio/planned'
+import { Route as StudioCollectionsIndexRouteImport } from './routes/_studio/collections.index'
+import { Route as StudioCollectionsCollectionIdRouteImport } from './routes/_studio/collections.$collectionId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -17,6 +26,51 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/_studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudioAssetsRoute = StudioAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioBrandsRoute = StudioBrandsRouteImport.update({
+  id: '/brands',
+  path: '/brands',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioDashboardRoute = StudioDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioIdeasRoute = StudioIdeasRouteImport.update({
+  id: '/ideas',
+  path: '/ideas',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioPipelineRoute = StudioPipelineRouteImport.update({
+  id: '/pipeline',
+  path: '/pipeline',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioPlannedRoute = StudioPlannedRouteImport.update({
+  id: '/planned',
+  path: '/planned',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioCollectionsIndexRoute = StudioCollectionsIndexRouteImport.update({
+  id: '/collections/',
+  path: '/collections/',
+  getParentRoute: () => StudioRoute,
+} as any)
+const StudioCollectionsCollectionIdRoute =
+  StudioCollectionsCollectionIdRouteImport.update({
+    id: '/collections/$collectionId',
+    path: '/collections/$collectionId',
+    getParentRoute: () => StudioRoute,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -25,27 +79,85 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assets': typeof StudioAssetsRoute
+  '/brands': typeof StudioBrandsRoute
+  '/dashboard': typeof StudioDashboardRoute
+  '/ideas': typeof StudioIdeasRoute
+  '/pipeline': typeof StudioPipelineRoute
+  '/planned': typeof StudioPlannedRoute
+  '/collections/$collectionId': typeof StudioCollectionsCollectionIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/collections/': typeof StudioCollectionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assets': typeof StudioAssetsRoute
+  '/brands': typeof StudioBrandsRoute
+  '/dashboard': typeof StudioDashboardRoute
+  '/ideas': typeof StudioIdeasRoute
+  '/pipeline': typeof StudioPipelineRoute
+  '/planned': typeof StudioPlannedRoute
+  '/collections/$collectionId': typeof StudioCollectionsCollectionIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/collections': typeof StudioCollectionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_studio': typeof StudioRouteWithChildren
+  '/_studio/assets': typeof StudioAssetsRoute
+  '/_studio/brands': typeof StudioBrandsRoute
+  '/_studio/dashboard': typeof StudioDashboardRoute
+  '/_studio/ideas': typeof StudioIdeasRoute
+  '/_studio/pipeline': typeof StudioPipelineRoute
+  '/_studio/planned': typeof StudioPlannedRoute
+  '/_studio/collections/$collectionId': typeof StudioCollectionsCollectionIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_studio/collections/': typeof StudioCollectionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/assets'
+    | '/brands'
+    | '/dashboard'
+    | '/ideas'
+    | '/pipeline'
+    | '/planned'
+    | '/collections/$collectionId'
+    | '/api/auth/$'
+    | '/collections/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/auth/$'
-  id: '__root__' | '/' | '/api/auth/$'
+  to:
+    | '/'
+    | '/assets'
+    | '/brands'
+    | '/dashboard'
+    | '/ideas'
+    | '/pipeline'
+    | '/planned'
+    | '/collections/$collectionId'
+    | '/api/auth/$'
+    | '/collections'
+  id:
+    | '__root__'
+    | '/'
+    | '/_studio'
+    | '/_studio/assets'
+    | '/_studio/brands'
+    | '/_studio/dashboard'
+    | '/_studio/ideas'
+    | '/_studio/pipeline'
+    | '/_studio/planned'
+    | '/_studio/collections/$collectionId'
+    | '/api/auth/$'
+    | '/_studio/collections/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StudioRoute: typeof StudioRouteWithChildren
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
@@ -58,6 +170,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_studio': {
+      id: '/_studio'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_studio/assets': {
+      id: '/_studio/assets'
+      path: '/assets'
+      fullPath: '/assets'
+      preLoaderRoute: typeof StudioAssetsRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/brands': {
+      id: '/_studio/brands'
+      path: '/brands'
+      fullPath: '/brands'
+      preLoaderRoute: typeof StudioBrandsRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/dashboard': {
+      id: '/_studio/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof StudioDashboardRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/ideas': {
+      id: '/_studio/ideas'
+      path: '/ideas'
+      fullPath: '/ideas'
+      preLoaderRoute: typeof StudioIdeasRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/pipeline': {
+      id: '/_studio/pipeline'
+      path: '/pipeline'
+      fullPath: '/pipeline'
+      preLoaderRoute: typeof StudioPipelineRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/planned': {
+      id: '/_studio/planned'
+      path: '/planned'
+      fullPath: '/planned'
+      preLoaderRoute: typeof StudioPlannedRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/collections/': {
+      id: '/_studio/collections/'
+      path: '/collections'
+      fullPath: '/collections/'
+      preLoaderRoute: typeof StudioCollectionsIndexRouteImport
+      parentRoute: typeof StudioRoute
+    }
+    '/_studio/collections/$collectionId': {
+      id: '/_studio/collections/$collectionId'
+      path: '/collections/$collectionId'
+      fullPath: '/collections/$collectionId'
+      preLoaderRoute: typeof StudioCollectionsCollectionIdRouteImport
+      parentRoute: typeof StudioRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -68,8 +243,34 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface StudioRouteChildren {
+  StudioAssetsRoute: typeof StudioAssetsRoute
+  StudioBrandsRoute: typeof StudioBrandsRoute
+  StudioDashboardRoute: typeof StudioDashboardRoute
+  StudioIdeasRoute: typeof StudioIdeasRoute
+  StudioPipelineRoute: typeof StudioPipelineRoute
+  StudioPlannedRoute: typeof StudioPlannedRoute
+  StudioCollectionsCollectionIdRoute: typeof StudioCollectionsCollectionIdRoute
+  StudioCollectionsIndexRoute: typeof StudioCollectionsIndexRoute
+}
+
+const StudioRouteChildren: StudioRouteChildren = {
+  StudioAssetsRoute: StudioAssetsRoute,
+  StudioBrandsRoute: StudioBrandsRoute,
+  StudioDashboardRoute: StudioDashboardRoute,
+  StudioIdeasRoute: StudioIdeasRoute,
+  StudioPipelineRoute: StudioPipelineRoute,
+  StudioPlannedRoute: StudioPlannedRoute,
+  StudioCollectionsCollectionIdRoute: StudioCollectionsCollectionIdRoute,
+  StudioCollectionsIndexRoute: StudioCollectionsIndexRoute,
+}
+
+const StudioRouteWithChildren =
+  StudioRoute._addFileChildren(StudioRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StudioRoute: StudioRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

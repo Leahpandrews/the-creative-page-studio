@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All studio data access goes through the browser Cloud client with RLS (`src/lib/studio-data.ts` hooks and `useWrite`); why: workspace membership policies are the single access boundary.
+- Every table row carries `organization_id`, and new tables get member-based policies via `is_org_member`; why: per-workspace isolation.
+- Multi-step writes that must not duplicate (idea -> collection, workspace creation, sample data) are database functions called with `rpc`; why: atomic and idempotent.
+- Storage object paths start with the organization id; why: storage policies authorize on the first path segment.
+- Signed-in screens live under `src/routes/_studio/` and read data with `useQuery` in components, not loaders; why: the user's Cloud token exists only in the browser.
+- Pure rules (filters, status patches, parsing) live in `src/lib/studio.ts` with tests in `src/test/`; why: keeps business rules testable.
+- Future modules are shown only on `/planned`, labeled "Planned"; why: nothing unavailable may look functional.
+- Use native `<select>` via `NativeSelect` for form selects; why: accessible and mobile-friendly with empty values.

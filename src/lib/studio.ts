@@ -77,3 +77,61 @@ export function errorMessage(e: unknown): string {
   if (e && typeof e === "object" && "message" in e && typeof e.message === "string") return e.message;
   return "Something went wrong.";
 }
+
+/** Archiving is a pipeline stage: moving to "archived" stamps archived_at, leaving it clears the stamp. */
+export function statusPatch(status: PipelineStatus, now: Date = new Date()) {
+  return { status, archived_at: status === "archived" ? now.toISOString() : null };
+}
+
+export type IdeaFilters = {
+  q?: string | undefined;
+  status?: string | undefined;
+  priority?: string | undefined;
+  season?: string | undefined;
+  tag?: string | undefined;
+  brandId?: string | null | undefined;
+};
+
+/** Archived ideas stay hidden unless the status filter asks for them. */
+export function filterIdeas(ideas: Idea[], f: IdeaFilters): Idea[] {
+  const q = f.q?.trim().toLowerCase();
+  return ideas.filter((i) => {
+    if (f.status ? i.status !== f.status : i.status === "archived") return false;
+    if (f.priority && i.priority !== f.priority) return false;
+    if (f.season && i.season !== f.season) return false;
+    if (f.tag && !i.tags.some((t) => t.toLowerCase() === f.tag?.toLowerCase())) return false;
+    if (f.brandId && i.brand_id !== f.brandId) return false;
+    if (!q) return true;
+    const hay = [i.title, i.description, i.niche, i.target_audience, i.research_notes, i.source_url, ...i.tags, ...i.product_types]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase();
+    return hay.includes(q);
+  });
+}
+
+export function formatDate(value: string | null | undefined): string {
+  if (!value) return "";
+  const d = new Date(value.length === 10 ? `${value}T00:00:00` : value);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+export function isImage(mime: string | null | undefined): boolean {
+  return !!mime && mime.startsWith("image/");
+}
+
+export function formatBytes(n: number | null | undefined): string {
+  if (!n) return "";
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+
+/** Keeps the original file name readable while making it safe as a storage path segment. */
+export function safeFileName(name: string): string {
+  const cleaned = name.normalize("NFKD").replace(/[^\w.\- ]+/g, "").trim().replace(/\s+/g, "-");
+  return cleaned || "file";
+}
