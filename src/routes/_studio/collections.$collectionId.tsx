@@ -135,7 +135,7 @@ function BriefEditor({ collection, brief }: { collection: Collection; brief: Bri
           <SwatchEditor swatches={d.colors} onChange={(v) => set("colors", v)} />
         </div>
         <div className="space-y-5">
-          <ListEditor label="Fonts" items={d.fonts} onChange={(v) => set("fonts", v)} placeholder="Cormorant Garamond" />
+          <ListEditor label="Fonts" items={d.fonts} onChange={(v) => set("fonts", v)} placeholder="Playfair Display" />
           <ListEditor label="Motifs" items={d.motifs} onChange={(v) => set("motifs", v)} placeholder="Watercolor florals" />
         </div>
         <ListEditor block label="Phrase bank" items={d.phrases} onChange={(v) => set("phrases", v)} placeholder="A phrase or slogan" />

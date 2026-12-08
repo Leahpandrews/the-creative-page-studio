@@ -105,7 +105,7 @@ function BrandDialog({ open, brand, onClose }: { open: boolean; brand: Brand | n
           <Field label="Description">{(id) => <Textarea id={id} rows={2} value={description} onChange={(e) => setDescription(e.target.value)} />}</Field>
           <Field label="Target audience">{(id) => <Textarea id={id} rows={2} value={audience} onChange={(e) => setAudience(e.target.value)} />}</Field>
           <Field label="Brand voice">{(id) => <Textarea id={id} rows={2} value={voice} onChange={(e) => setVoice(e.target.value)} />}</Field>
-          <ListEditor label="Fonts" items={fonts} onChange={setFonts} placeholder="Cormorant Garamond" />
+          <ListEditor label="Fonts" items={fonts} onChange={setFonts} placeholder="Playfair Display" />
           <div>
             <p className="mb-2 text-sm font-medium">Palette</p>
             <SwatchEditor swatches={palette} onChange={setPalette} />
