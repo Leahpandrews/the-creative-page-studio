@@ -53,7 +53,7 @@ export function useBrands(orgId: string) {
   });
 }
 
-const BRAND_KEY = "atara:brand";
+const BRAND_KEY = "tcp-studio:brand";
 
 export function WorkspaceProvider({ org, children }: { org: Org; children: ReactNode }) {
   const brands = useBrands(org.id);

@@ -79,7 +79,7 @@ function Pipeline() {
                     {items.map((c) => (
                       <li key={c.key} draggable onDragStart={(e) => e.dataTransfer.setData("text/plain", c.key)} className="cursor-grab rounded-md border bg-card p-3 active:cursor-grabbing">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide ${c.type === "collection" ? "bg-primary text-primary-foreground" : "bg-dusty/60"}`}>{c.type === "collection" ? "Collection" : "Idea"}</span>
+                          <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide ${c.type === "collection" ? "bg-primary text-primary-foreground" : "bg-blush/60"}`}>{c.type === "collection" ? "Collection" : "Idea"}</span>
                           {c.sample ? <SampleBadge /> : null}
                         </div>
                         {c.type === "collection" ? (

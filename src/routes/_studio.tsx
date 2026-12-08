@@ -32,7 +32,7 @@ function Onboarding() {
   return (
     <Centered>
       <form onSubmit={submit} className="w-full max-w-md rounded-lg border bg-card p-8">
-        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Welcome to ATARA Studio</p>
+        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Welcome to The Creative Page Studio</p>
         <h1 className="mt-2 text-4xl">Name your workspace</h1>
         <p className="mt-2 text-sm text-muted-foreground">A workspace holds your brands, ideas, collections and files. Only its members can see them. You can add optional sample data afterwards.</p>
         <Field label="Workspace name" className="mt-6">

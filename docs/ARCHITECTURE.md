@@ -1,6 +1,6 @@
-# ATARA Studio — architecture
+# The Creative Page Studio — architecture
 
-"ATARA Studio" is a provisional working title and has not been trademark-cleared.
+The app is named "The Creative Page Studio" and uses The Creative Page brand palette (tokens in `src/styles.css`).
 
 ## Stack
 

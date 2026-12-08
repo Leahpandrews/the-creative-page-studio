@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/studio/ui";
 import { pageHead } from "@/lib/head";
 
 export const Route = createFileRoute("/_studio/planned")({
-  head: () => pageHead("Planned modules", "Modules planned for later phases of ATARA Studio. None of them are available yet."),
+  head: () => pageHead("Planned modules", "Modules planned for later phases of The Creative Page Studio. None of them are available yet."),
   component: Planned,
 });
 

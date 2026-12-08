@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   },
   head: () => ({
     meta: [
-      { title: "ATARA Studio — from inspiration to launch" },
+      { title: "The Creative Page Studio — from inspiration to launch" },
       { name: "description", content: "A creative planning workspace for Etsy digital product and print-on-demand makers: ideas, collections, briefs, assets and pipeline." },
-      { property: "og:title", content: "ATARA Studio — from inspiration to launch" },
+      { property: "og:title", content: "The Creative Page Studio — from inspiration to launch" },
       { property: "og:description", content: "Plan ideas, collections, briefs and assets for your creative brands in one place." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const PALETTE = ["#263D38", "#A7B5A0", "#A8BAC7", "#C69B88", "#303632"];
+const PALETTE = ["#CA9698", "#D8B46A", "#EAD6D6", "#7D989C", "#BA928B", "#303030"];
 
 function Home() {
   const router = useRouter();
@@ -39,12 +39,12 @@ function Home() {
     <div className="grid min-h-screen lg:grid-cols-[1.1fr_1fr]">
       <section className="flex flex-col justify-between bg-primary px-8 py-10 text-primary-foreground sm:px-14 lg:py-16">
         <div>
-          <p className="font-display text-4xl font-semibold tracking-wide">ATARA</p>
-          <p className="mt-1 text-xs uppercase tracking-[0.32em] text-primary-foreground/70">Studio · working title</p>
+          <p className="font-display text-4xl font-semibold tracking-wide">The Creative Page</p>
+          <p className="mt-1 text-xs uppercase tracking-[0.32em] text-primary-foreground/90">Studio</p>
         </div>
         <div className="my-12">
           <h1 className="max-w-xl text-5xl leading-[1.05] sm:text-6xl">From inspiration to launch.</h1>
-          <p className="mt-5 max-w-md text-base text-primary-foreground/80">
+          <p className="mt-5 max-w-md text-base text-primary-foreground/95">
             A planning workspace for digital product and print-on-demand makers. Capture ideas, shape them into collections, write the brief, gather your assets and move each one through your pipeline.
           </p>
         </div>

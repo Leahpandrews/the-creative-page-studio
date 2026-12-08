@@ -30,14 +30,14 @@ function SidebarBody({ user, onNavigate, onCapture }: { user: ShellUser; onNavig
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="px-5 pb-4 pt-6">
-        <p className="font-display text-3xl font-semibold leading-none tracking-wide">ATARA</p>
-        <p className="mt-1 text-[11px] uppercase tracking-[0.3em] text-sidebar-foreground/70">Studio</p>
-        <p className="mt-3 truncate text-xs text-sidebar-foreground/70" title={org.name}>
+        <p className="font-display text-2xl font-semibold leading-none tracking-wide">The Creative Page</p>
+        <p className="mt-1 text-[11px] uppercase tracking-[0.3em] text-sidebar-foreground/90">Studio</p>
+        <p className="mt-3 truncate text-xs text-sidebar-foreground/90" title={org.name}>
           {org.name}
         </p>
       </div>
       <div className="px-4">
-        <label htmlFor="brand-switcher" className="mb-1 block text-[11px] uppercase tracking-[0.18em] text-sidebar-foreground/70">
+        <label htmlFor="brand-switcher" className="mb-1 block text-[11px] uppercase tracking-[0.18em] text-sidebar-foreground/90">
           Brand
         </label>
         <select
@@ -142,7 +142,7 @@ export function StudioShell({ user, children }: { user: ShellUser; children: Rea
               <SidebarBody user={user} onNavigate={() => setMenuOpen(false)} onCapture={openCapture} />
             </SheetContent>
           </Sheet>
-          <p className="min-w-0 flex-1 truncate font-display text-xl font-semibold tracking-wide">ATARA Studio</p>
+          <p className="min-w-0 flex-1 truncate font-display text-xl font-semibold tracking-wide">The Creative Page Studio</p>
           <button type="button" onClick={openCapture} className="inline-flex shrink-0 items-center gap-1 rounded-md bg-sidebar-primary px-2.5 py-1.5 text-sm font-medium text-sidebar-primary-foreground">
             <Plus className="size-4" aria-hidden /> Capture
           </button>

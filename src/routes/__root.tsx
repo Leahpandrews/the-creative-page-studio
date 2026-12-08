@@ -100,10 +100,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ATARA Studio — creative planning for makers" },
+      { title: "The Creative Page Studio — creative planning for makers" },
       { name: "description", content: "Plan ideas, collections, briefs and assets for Etsy digital and POD brands." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "ATARA Studio — creative planning for makers" },
+      { property: "og:title", content: "The Creative Page Studio — creative planning for makers" },
       { property: "og:description", content: "Plan ideas, collections, briefs and assets for Etsy digital and POD brands." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

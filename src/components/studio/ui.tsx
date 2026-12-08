@@ -95,11 +95,11 @@ export function NativeSelect({ className, ...props }: SelectHTMLAttributes<HTMLS
 
 const STATUS_TONE: Record<PipelineStatus, string> = {
   captured: "bg-muted text-foreground",
-  research: "bg-dusty/50 text-foreground",
-  planning: "bg-dusty/80 text-foreground",
-  design: "bg-terracotta/50 text-foreground",
-  qa: "bg-terracotta/80 text-foreground",
-  listing_prep: "bg-sage/60 text-foreground",
+  research: "bg-blush/50 text-foreground",
+  planning: "bg-blush/80 text-foreground",
+  design: "bg-mauve/50 text-foreground",
+  qa: "bg-mauve/80 text-foreground",
+  listing_prep: "bg-mist/60 text-foreground",
   published: "bg-primary text-primary-foreground",
   archived: "border bg-transparent text-muted-foreground",
 };
@@ -109,7 +109,7 @@ export function StatusBadge({ status }: { status: PipelineStatus }) {
 }
 
 export function SampleBadge() {
-  return <span className="inline-flex items-center rounded-full border border-terracotta px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-foreground">Sample</span>;
+  return <span className="inline-flex items-center rounded-full border border-mauve px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-foreground">Sample</span>;
 }
 
 export function Chip({ children, onRemove, label }: { children: ReactNode; onRemove?: () => void; label?: string }) {

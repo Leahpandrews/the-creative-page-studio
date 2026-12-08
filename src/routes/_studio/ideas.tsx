@@ -125,7 +125,7 @@ function Ideas() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{KIND_LABEL[i.kind] ?? i.kind}</span>
                   <StatusBadge status={i.status} />
-                  {i.priority === "high" ? <span className="rounded-full bg-terracotta/60 px-2.5 py-0.5 text-xs font-medium">High priority</span> : null}
+                  {i.priority === "high" ? <span className="rounded-full bg-mauve/60 px-2.5 py-0.5 text-xs font-medium">High priority</span> : null}
                   {i.is_sample ? <SampleBadge /> : null}
                 </div>
                 <h2 className="mt-2 break-words text-2xl leading-snug">{i.title}</h2>

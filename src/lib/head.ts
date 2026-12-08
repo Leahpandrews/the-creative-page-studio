@@ -1,5 +1,5 @@
 export function pageHead(title: string, description: string) {
-  const full = `${title} — ATARA Studio`;
+  const full = `${title} — The Creative Page Studio`;
   return {
     meta: [
       { title: full },

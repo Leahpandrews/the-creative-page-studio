@@ -70,50 +70,55 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-sage: var(--sage);
-  --color-dusty: var(--dusty);
-  --color-terracotta: var(--terracotta);
+  --color-mist: var(--mist);
+  --color-blush: var(--blush);
+  --color-mauve: var(--mauve);
+  --color-gold: var(--gold);
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.975 0.007 85);
-  --foreground: oklch(0.31 0.01 150);
-  --card: oklch(0.995 0.003 85);
-  --card-foreground: oklch(0.31 0.01 150);
-  --popover: oklch(0.995 0.003 85);
-  --popover-foreground: oklch(0.31 0.01 150);
-  --primary: oklch(0.34 0.035 172);
-  --primary-foreground: oklch(0.975 0.007 85);
-  --secondary: oklch(0.94 0.012 120);
-  --secondary-foreground: oklch(0.31 0.01 150);
-  --muted: oklch(0.945 0.009 85);
-  --muted-foreground: oklch(0.47 0.012 150);
-  --accent: oklch(0.75 0.03 130);
-  --accent-foreground: oklch(0.25 0.02 160);
+  /* The Creative Page brand palette: dusty rose #CA9698, golden #D8B46A, ivory pink #F6F2F1,
+     pale pink #EAD6D6, green grey #7D989C, mauve #BA928B, dusty slate #688288, dark charcoal #303030.
+     --primary and --sidebar are dusty slate deepened so light text on them stays readable. */
+  --background: oklch(0.964 0.005 34);
+  --foreground: oklch(0.309 0 0);
+  --card: oklch(0.989 0.003 49);
+  --card-foreground: oklch(0.309 0 0);
+  --popover: oklch(0.989 0.003 49);
+  --popover-foreground: oklch(0.309 0 0);
+  --primary: oklch(0.5 0.031 214);
+  --primary-foreground: oklch(0.985 0.003 34);
+  --secondary: oklch(0.933 0.011 24);
+  --secondary-foreground: oklch(0.309 0 0);
+  --muted: oklch(0.933 0.011 24);
+  --muted-foreground: oklch(0.46 0.012 33);
+  --accent: oklch(0.892 0.022 18);
+  --accent-foreground: oklch(0.309 0 0);
   --destructive: oklch(0.52 0.16 30);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.89 0.012 90);
-  --input: oklch(0.86 0.012 90);
-  --ring: oklch(0.45 0.04 172);
-  --sage: oklch(0.75 0.03 130);
-  --dusty: oklch(0.77 0.03 235);
-  --terracotta: oklch(0.72 0.05 40);
-  --chart-1: oklch(0.75 0.03 130);
-  --chart-2: oklch(0.77 0.03 235);
-  --chart-3: oklch(0.72 0.05 40);
-  --chart-4: oklch(0.34 0.035 172);
-  --chart-5: oklch(0.31 0.01 150);
-  --sidebar: oklch(0.34 0.035 172);
-  --sidebar-foreground: oklch(0.95 0.01 85);
-  --sidebar-primary: oklch(0.75 0.03 130);
-  --sidebar-primary-foreground: oklch(0.22 0.02 172);
-  --sidebar-accent: oklch(0.4 0.035 172);
-  --sidebar-accent-foreground: oklch(0.98 0.005 85);
-  --sidebar-border: oklch(0.42 0.03 172);
-  --sidebar-ring: oklch(0.75 0.03 130);
+  --border: oklch(0.884 0.016 27);
+  --input: oklch(0.848 0.018 26);
+  --ring: oklch(0.588 0.031 213);
+  --mist: oklch(0.66 0.031 207);
+  --blush: oklch(0.723 0.063 16);
+  --mauve: oklch(0.695 0.05 30);
+  --gold: oklch(0.786 0.102 84);
+  --chart-1: oklch(0.723 0.063 16);
+  --chart-2: oklch(0.66 0.031 207);
+  --chart-3: oklch(0.786 0.102 84);
+  --chart-4: oklch(0.695 0.05 30);
+  --chart-5: oklch(0.588 0.031 213);
+  --sidebar: oklch(0.5 0.031 214);
+  --sidebar-foreground: oklch(0.985 0.003 34);
+  --sidebar-primary: oklch(0.786 0.102 84);
+  --sidebar-primary-foreground: oklch(0.309 0 0);
+  --sidebar-accent: oklch(0.43 0.03 214);
+  --sidebar-accent-foreground: oklch(0.985 0.003 34);
+  --sidebar-border: oklch(0.6 0.03 213);
+  --sidebar-ring: oklch(0.786 0.102 84);
 }
 
 @layer base {
